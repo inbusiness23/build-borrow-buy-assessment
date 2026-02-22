@@ -1,5 +1,7 @@
 # Build Borrow Buy Assessment
 
+[![CI](https://github.com/inbusiness23/build-borrow-buy-assessment/actions/workflows/ci.yml/badge.svg)](https://github.com/inbusiness23/build-borrow-buy-assessment/actions/workflows/ci.yml)
+
 Production-first decision skill for independent vibe coders.
 
 This project helps solo builders decide what to `build`, what to `borrow` (open source), and what to `buy` so they can ship production software faster with fewer unknowns.
