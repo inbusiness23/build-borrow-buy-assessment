@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate skill files
+        run: python3 scripts/validate_skill.py
+      - name: Smoke test implementation accelerator
+        run: |
+          python3 skill/scripts/implementation_accelerator.py \
+            --profile independent-vibe-coder \
+            --idea "test" \
+            --core "core" \
+            --commodity "auth" \
+            --integrations "none"
+      - name: Smoke test guardrail checker (non-blocking)
+        run: |
+          python3 skill/scripts/production_guardrail_check.py \
+            --profile independent-vibe-coder \
+            --fail "audit,runbook,error_budget"
+      - name: Smoke test guardrail checker (blocking)
+        run: |
+          set +e
+          python3 skill/scripts/production_guardrail_check.py \
+            --profile independent-vibe-coder \
+            --fail "auth,secrets"
+          code=$?
+          if [ "$code" -ne 2 ]; then
+            echo "Expected exit code 2 for blocking scenario, got $code"
+            exit 1
+          fi
