@@ -57,6 +57,10 @@ python3 skill/scripts/production_guardrail_check.py \
   --fail "audit,runbook,error_budget"
 ```
 
+This returns CONDITIONAL GO (exit 0), not a clean pass. See the
+[profile comparison](docs/EXAMPLES.md#choose-a-launch-profile) for why
+these same three failures block a `strict` release.
+
 ## Repo Structure
 
 ```text
